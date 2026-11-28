@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 교실 수업 모음</title>
+<meta name="description" content="중학교 2학년 수학 수업 3가지 — 시연 영상, 안내 페이지, 체험하기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0f1f; --navy: #1f3a8a; --panel: #121a30; --line: #222c48;
+  --bg: #eef1f7; --card: #fff; --text: #172033; --muted: #4b5670; --border: #d5dbe8;
+  --gold: #ffd43b; --red: #e03131; --blue: #1c7ed6; --green: #2f9e44; --violet: #7048e8;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 20px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* 머리 */
+header { background: radial-gradient(900px 420px at 80% 0%, #2a3f8f, transparent 70%), var(--ink); color: #edf0f8; padding: calc(44px + env(safe-area-inset-top, 0px)) 0 96px; position: relative; overflow: hidden; }
+header::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; }
+.kicker { display: inline-block; font-size: 17px; font-weight: 700; color: var(--gold); border: 1px solid rgba(255,212,59,.45); border-radius: 999px; padding: 4px 14px; }
+h1 { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(40px, 7vw, 76px); line-height: 1.15; margin-top: 16px; letter-spacing: -.01em; }
+h1 span { color: var(--gold); }
+.lead { font-size: clamp(19px, 2.2vw, 24px); color: #c3cbe0; margin-top: 12px; }
+.ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; position: relative; z-index: 1; }
+.ways span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 8px 16px; font-size: 18px; font-weight: 700; }
+.ways b { color: var(--gold); }
+
+/* 수업 카드 */
+main { margin-top: -64px; position: relative; z-index: 2; padding-bottom: 40px; }
+.grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 720px) and (max-width: 1039px) { .grid { max-width: 720px; margin: 0 auto; } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(10,15,31,.10); }
+.thumb { position: relative; aspect-ratio: 16/9; background: var(--ink); border: 0; padding: 0; cursor: pointer; display: block; width: 100%; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.thumb:hover img { transform: scale(1.04); }
+.thumb .play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, transparent 50%, rgba(10,15,31,.55)); }
+.thumb .play i { font-style: normal; width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--ink); display: grid; place-items: center; font-size: 28px; padding-left: 5px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.thumb .len { position: absolute; right: 12px; bottom: 10px; background: rgba(10,15,31,.8); color: #fff; font-size: 16px; font-weight: 700; border-radius: 8px; padding: 2px 10px; }
+.body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.tag { font-size: 16px; font-weight: 700; color: var(--c); }
+.card h2 { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 36px); line-height: 1.2; margin-top: 4px; }
+.card h2 em { font-style: normal; margin-right: 6px; }
+.card p.one { color: var(--muted); margin-top: 8px; }
+.btns { display: grid; gap: 10px; margin-top: 18px; }
+.btn { display: flex; align-items: center; gap: 12px; text-decoration: none; font: inherit; font-weight: 700; font-size: 20px; border-radius: 14px; padding: 14px 18px; border: 1px solid var(--border); background: #f7f9fc; color: var(--text); cursor: pointer; text-align: left; width: 100%; min-height: 56px; }
+.btn:hover { border-color: var(--c); background: #fff; }
+.btn .ic { font-size: 24px; flex: none; }
+.btn .go { margin-left: auto; color: var(--muted); font-size: 18px; }
+.btn.try { background: var(--c); border-color: var(--c); color: #fff; }
+.btn.try .go { color: rgba(255,255,255,.85); }
+.btn.try:hover { filter: brightness(1.08); }
+.note { font-size: 16px; color: var(--muted); margin-top: 12px; margin-bottom: auto; background: #f2f4f9; border-radius: 10px; padding: 8px 12px; }
+.note b { color: var(--text); }
+.stock { --c: var(--red); }
+.sim { --c: var(--green); }
+.quiz { --c: var(--violet); }
+
+/* 휴대폰으로 열기 */
+.qrbox { margin-top: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; display: flex; gap: 22px; align-items: center; }
+.qrbox #qr { flex: none; width: 140px; height: 140px; background: #fff; }
+.qrbox #qr img, .qrbox #qr canvas { width: 140px !important; height: 140px !important; }
+.qrbox h3 { font-size: 24px; }
+.qrbox p { color: var(--muted); margin-top: 4px; }
+@media (max-width: 719px) { .qrbox { display: none; } }
+footer { text-align: center; color: var(--muted); font-size: 16px; padding: 24px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+
+/* 영상 창 */
+#vbox { position: fixed; inset: 0; z-index: 50; background: rgba(5,8,18,.98); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; padding-top: max(16px, env(safe-area-inset-top)); }
+#vbox .top { width: min(100%, 1280px); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; color: #fff; }
+#vbox .top h3 { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 26px; margin-right: auto; }
+#vbox .tabs { display: flex; gap: 8px; width: 100%; order: 3; }
+#vbox .tabs:empty { display: none; }
+#vbox button { font: inherit; font-size: 18px; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; color: #fff; background: #243056; white-space: nowrap; }
+#vbox .tabs button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+#vbox #vclose { background: var(--red); }
+#vbox .tvlink { font-size: 18px; font-weight: 700; color: var(--ink); background: var(--gold); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
+#vbox video { width: min(100%, 1280px); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); background: #000; border-radius: 12px; }
+@media (max-width: 600px) {
+  #vbox .top h3 { font-size: 22px; width: 100%; }
+  #vbox button, #vbox .tvlink { font-size: 16px; padding: 9px 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="kicker">중학교 2학년 수학 · 직접 만든 수업</span>
+    <h1>우리 교실<br><span>수업 모음</span></h1>
+    <p class="lead">수업마다 세 가지 입구가 있어요.</p>
+    <div class="ways">
+      <span>🎬 <b>영상</b>으로 1분 30초 만에 보기</span>
+      <span>📖 <b>안내 페이지</b>로 자세히</span>
+      <span>🎮 <b>체험</b>으로 직접 해 보기</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- 1. 우리 반 증권거래소 -->
+    <article class="card stock">
+      <button class="thumb" type="button" data-video="stock" aria-label="우리 반 증권거래소 시연 영상 보기">
+        <img src="img/poster-stock.jpg" alt="" loading="lazy">
+        <span class="play"><i>▶</i></span><span class="len">1:38</span>
+      </button>
+      <div class="body">
+        <span class="tag">모의 주식 투자</span>
+        <h2><em>📈</em>우리 반 증권거래소</h2>
+        <p class="one">가상 돈 100만 원으로 여섯 회사 주식을 사고팔아요.</p>
+        <p class="note">로그인 없이 바로 시작 · <b>순위 없이 투자 성향만</b> 알려 줘요</p>
+        <div class="btns">
+          <button class="btn" type="button" data-video="stock"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
+          <a class="btn" href="https://acfeme.github.io/class-stock-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
+          <a class="btn try" href="https://acfeme.github.io/class-stock-guide/try.html" target="_blank" rel="noopener"><span class="ic">🎮</span>3분 체험하기<span class="go">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. 닮음탐구교실 -->
+    <article class="card sim">
+      <button class="thumb" type="button" data-video="sim" aria-label="닮음 탐구 교실 시연 영상 보기">
+        <img src="img/poster-sim.jpg" alt="" loading="lazy">
+        <span class="play"><i>▶</i></span><span class="len">1:32</span>
+      </button>
+      <div class="body">
+        <span class="tag">도형의 닮음</span>
+        <h2><em>📐</em>닮음 탐구 교실</h2>
+        <p class="one">탐구 활동과 게임으로 닮음을 익혀요.</p>
+        <p class="note">반은 <b>체험반 2-A · 2-B · 2-C</b> 중에서 골라요</p>
+        <div class="btns">
+          <button class="btn" type="button" data-video="sim"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
+          <a class="btn" href="https://acfeme.github.io/similarity-class-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
+          <a class="btn try" href="https://triangle-parallel.vercel.app" target="_blank" rel="noopener"><span class="ic">🎮</span>체험하기<span class="go">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. 확률로블록스 · 퀴즈 타워 -->
+    <article class="card quiz">
+      <button class="thumb" type="button" data-video="quiz" aria-label="퀴즈 타워 시연 영상 보기">
+        <img src="img/poster-quiz.jpg" alt="" loading="lazy">
+        <span class="play"><i>▶</i></span><span class="len">학생 · 교사</span>
+      </button>
+      <div class="body">
+        <span class="tag">경우의 수와 확률</span>
+        <h2><em>🎲</em>퀴즈 타워</h2>
+        <p class="one">확률 문제를 풀며 10층 타워를 올라요.</p>
+        <p class="note">선생님이 <b>체험용 모드</b>를 켜 두면 바로 시작</p>
+        <div class="btns">
+          <button class="btn" type="button" data-video="quiz"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
+          <a class="btn" href="https://acfeme.github.io/quiz-tower-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
+          <a class="btn try" href="https://quiz-tower.vercel.app" target="_blank" rel="noopener"><span class="ic">🎮</span>체험하기<span class="go">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="qrbox" aria-label="휴대폰으로 열기">
+    <div id="qr"></div>
+    <div>
+      <h3>📱 휴대폰으로 열기</h3>
+      <p>카메라로 찍으면 이 페이지가 열려요. 체험은 휴대폰·태블릿에서도 돼요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>중학교 2학년 수학 수업 모음</footer>
+
+<!-- 영상 창 -->
+<div id="vbox" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="top">
+    <h3 id="vtitle"></h3>
+    <a id="vtv" class="tvlink" target="_blank" rel="noopener" hidden>📺 TV용 반복 재생기</a>
+    <button id="vrestart" type="button">⏮ 처음부터</button>
+    <button id="vfull" type="button">⛶ 전체 화면</button>
+    <button id="vclose" type="button">✕ 닫기</button>
+    <div class="tabs" id="vtabs"></div>
+  </div>
+  <video id="vid" controls playsinline loop preload="metadata"></video>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const VIDEOS = {
+    stock: { title: '📈 우리 반 증권거래소', player: 'https://acfeme.github.io/class-stock-guide/play.html?v=4', list: [{ label: '시연 영상', src: 'https://acfeme.github.io/class-stock-guide/demo.mp4', poster: 'img/poster-stock.jpg' }] },
+    sim: { title: '📐 닮음 탐구 교실', player: 'https://acfeme.github.io/similarity-class-guide/player.html', list: [{ label: '시연 영상', src: 'https://acfeme.github.io/similarity-class-guide/video/demo.mp4', poster: 'img/poster-sim.jpg' }] },
+    quiz: { title: '🎲 퀴즈 타워', list: [
+      { label: '👦 학생 화면', src: 'https://acfeme.github.io/quiz-tower-guide/video/student.mp4', poster: 'img/poster-quiz.jpg' },
+      { label: '👩‍🏫 선생님 화면', src: 'https://acfeme.github.io/quiz-tower-guide/video/teacher.mp4', poster: 'https://acfeme.github.io/quiz-tower-guide/img/poster-teacher.jpg' }
+    ] }
+  };
+  const box = document.getElementById('vbox'), vid = document.getElementById('vid'), tabs = document.getElementById('vtabs');
+  const full = document.getElementById('vfull');
+  let lastFocus = null;
+
+  function load(item) {
+    vid.poster = item.poster; vid.src = item.src;
+    vid.play().catch(() => {});
+    tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.src === item.src)));
+  }
+  function open(key) {
+    const v = VIDEOS[key]; if (!v) return;
+    lastFocus = document.activeElement;
+    document.getElementById('vtitle').textContent = v.title;
+    const tv = document.getElementById('vtv'); tv.hidden = !v.player; if (v.player) tv.href = v.player;
+    tabs.innerHTML = '';
+    if (v.list.length > 1) v.list.forEach((item) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = item.label; b.dataset.src = item.src;
+      b.addEventListener('click', () => load(item)); tabs.appendChild(b);
+    });
+    box.hidden = false; document.body.style.overflow = 'hidden';
+    load(v.list[0]);
+    document.getElementById('vclose').focus();
+  }
+  function close() {
+    if (isFull()) exitFull();
+    vid.pause(); vid.removeAttribute('src'); vid.load();
+    box.hidden = true; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  function isFull() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function exitFull() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function enterFull() {
+    if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
+    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); // 아이폰
+  }
+  document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => open(b.dataset.video)));
+  document.getElementById('vclose').addEventListener('click', close);
+  document.getElementById('vrestart').addEventListener('click', () => { vid.currentTime = 0; vid.play().catch(() => {}); });
+  full.addEventListener('click', () => (isFull() ? exitFull() : enterFull()));
+  document.addEventListener('fullscreenchange', () => (full.textContent = isFull() ? '⛶ 전체 화면 끄기' : '⛶ 전체 화면'));
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden && !isFull()) close(); });
+
+  // 휴대폰으로 열기 QR
+  try { if (window.QRCode && location.protocol.startsWith('http')) new QRCode(document.getElementById('qr'), { text: location.href.split('#')[0], width: 280, height: 280, correctLevel: QRCode.CorrectLevel.M }); } catch (_) {}
+  if (!location.protocol.startsWith('http')) document.querySelector('.qrbox').hidden = true;
+})();
+</script>
+</body>
+</html>
