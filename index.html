@@ -49,7 +49,7 @@ main { margin-top: -64px; position: relative; z-index: 2; padding-bottom: 40px; 
 .tag { font-size: 16px; font-weight: 700; color: var(--c); }
 .card h2 { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 36px); line-height: 1.2; margin-top: 4px; }
 .card h2 em { font-style: normal; margin-right: 6px; }
-.card p.one { color: var(--muted); margin-top: 8px; }
+.card p.one { color: var(--muted); margin-top: 8px; margin-bottom: auto; }
 .btns { display: grid; gap: 10px; margin-top: 18px; }
 .btn { display: flex; align-items: center; gap: 12px; text-decoration: none; font: inherit; font-weight: 700; font-size: 20px; border-radius: 14px; padding: 14px 18px; border: 1px solid var(--border); background: #f7f9fc; color: var(--text); cursor: pointer; text-align: left; width: 100%; min-height: 56px; }
 .btn:hover { border-color: var(--c); background: #fff; }
@@ -58,8 +58,8 @@ main { margin-top: -64px; position: relative; z-index: 2; padding-bottom: 40px; 
 .btn.try { background: var(--c); border-color: var(--c); color: #fff; }
 .btn.try .go { color: rgba(255,255,255,.85); }
 .btn.try:hover { filter: brightness(1.08); }
-.note { font-size: 16px; color: var(--muted); margin-top: 12px; margin-bottom: auto; background: #f2f4f9; border-radius: 10px; padding: 8px 12px; }
-.note b { color: var(--text); }
+.tip { font-size: 17px; color: var(--c); font-weight: 500; margin-top: 12px; }
+.tip b { font-weight: 800; }
 .stock { --c: var(--red); }
 .sim { --c: var(--green); }
 .quiz { --c: var(--violet); }
@@ -118,12 +118,12 @@ footer { text-align: center; color: var(--muted); font-size: 16px; padding: 24px
         <span class="tag">모의 주식 투자</span>
         <h2><em>📈</em>우리 반 증권거래소</h2>
         <p class="one">가상 돈 100만 원으로 여섯 회사 주식을 사고팔아요.</p>
-        <p class="note">로그인 없이 바로 시작 · <b>순위 없이 투자 성향만</b> 알려 줘요</p>
         <div class="btns">
           <button class="btn" type="button" data-video="stock"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
           <a class="btn" href="https://acfeme.github.io/class-stock-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
           <a class="btn try" href="https://acfeme.github.io/class-stock-guide/try.html" target="_blank" rel="noopener"><span class="ic">🎮</span>3분 체험하기<span class="go">↗</span></a>
         </div>
+        <p class="tip">체험용은 <b>로그인 없이 시작!</b> 순위 없이 <b>투자 성향만!</b></p>
       </div>
     </article>
 
@@ -137,12 +137,12 @@ footer { text-align: center; color: var(--muted); font-size: 16px; padding: 24px
         <span class="tag">도형의 닮음</span>
         <h2><em>📐</em>닮음 탐구 교실</h2>
         <p class="one">탐구 활동과 게임으로 닮음을 익혀요.</p>
-        <p class="note">반은 <b>체험반 2-A · 2-B · 2-C</b> 중에서 골라요</p>
         <div class="btns">
           <button class="btn" type="button" data-video="sim"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
           <a class="btn" href="https://acfeme.github.io/similarity-class-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
           <a class="btn try" href="https://triangle-parallel.vercel.app" target="_blank" rel="noopener"><span class="ic">🎮</span>체험하기<span class="go">↗</span></a>
         </div>
+        <p class="tip">체험할 때는 <b>체험 반·번호표</b>를 받아 입력해 주세요.</p>
       </div>
     </article>
 
@@ -156,12 +156,12 @@ footer { text-align: center; color: var(--muted); font-size: 16px; padding: 24px
         <span class="tag">경우의 수와 확률</span>
         <h2><em>🎲</em>퀴즈 타워</h2>
         <p class="one">확률 문제를 풀며 10층 타워를 올라요.</p>
-        <p class="note">선생님이 <b>체험용 모드</b>를 켜 두면 바로 시작</p>
         <div class="btns">
           <button class="btn" type="button" data-video="quiz"><span class="ic">🎬</span>시연 영상<span class="go">▶</span></button>
           <a class="btn" href="https://acfeme.github.io/quiz-tower-guide/" target="_blank" rel="noopener"><span class="ic">📖</span>안내 페이지<span class="go">↗</span></a>
           <a class="btn try" href="https://quiz-tower.vercel.app" target="_blank" rel="noopener"><span class="ic">🎮</span>체험하기<span class="go">↗</span></a>
         </div>
+        <p class="tip">체험 모드는 <b>시작 버튼만</b> 눌러 주세요. <b>10층 체험 버전</b>이에요.</p>
       </div>
     </article>
 
