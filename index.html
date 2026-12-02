@@ -2,9 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<script>/* frame-guard: 다른 사이트 틀 안에서 열리면 원래 주소로 빠져나온다 */
+if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.visibility = 'hidden'; } }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리 교실 수업 모음</title>
-<meta name="robots" content="noai, noimageai">
 <meta name="description" content="중학교 2학년 수학 수업 3가지 — 시연 영상, 안내 페이지, 체험하기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,5 +253,7 @@ footer { text-align: center; color: var(--muted); font-size: 16px; padding: 24px
   if (!location.protocol.startsWith('http')) document.querySelector('.qrbox').hidden = true;
 })();
 </script>
+<script>/* 영상 보호: 내려받기 버튼 숨기기, 영상 위 오른쪽 클릭 막기 */
+document.querySelectorAll('video').forEach((v) => { v.setAttribute('controlsList', 'nodownload'); v.setAttribute('disablePictureInPicture', ''); v.addEventListener('contextmenu', (e) => e.preventDefault()); });</script>
 </body>
 </html>
